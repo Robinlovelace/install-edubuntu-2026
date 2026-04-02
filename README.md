@@ -120,9 +120,25 @@ wget https://f-droid.org/F-Droid.apk
 waydroid app install F-Droid.apk
 ```
 
-### 3. Google Play Store (GAPPS)
-If you need Google Play Services, you must re-initialize Waydroid with the GAPPS variant (Note: this wipes existing Waydroid data):
+### 3. Google Play Store & GMS
 
+The standard Waydroid install is "Vanilla" (no Google Services). For official apps like *YouTube Kids*, you have two options:
+
+#### Option A: Fresh Install with GAPPS (Easiest)
+Wipe your current Waydroid setup and re-initialize with the GAPPS image:
 ```bash
 sudo waydroid init -f -s GAPPS
 ```
+
+#### Option B: Add Google Services (MindTheGapps)
+Use a script to install Google Services on your existing Vanilla image:
+```bash
+# 1. Install dependencies
+sudo apt install python3-lxml -y
+# 2. Clone the helper script
+git clone https://github.com/casualsnek/waydroid_script
+cd waydroid_script
+# 3. Install MindTheGapps
+sudo python3 main.py install libhoudini gapps
+```
+*(Note: `libhoudini` provides ARM translation for running ARM-only Android apps on your Intel N200 chip).*
