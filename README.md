@@ -123,23 +123,39 @@ waydroid app install F-Droid.apk
 
 ### 3. Google Play Store & GMS
 
-The standard Waydroid install is "Vanilla" (no Google Services). For official apps like *YouTube Kids*, you have two options:
+The system is now initialized with the **GAPPS** image, which includes the **Google Play Store**.
 
-#### Option A: Fresh Install with GAPPS (Easiest)
-Wipe your current Waydroid setup and re-initialize with the GAPPS image:
-```bash
-sudo waydroid init -f -s GAPPS
-```
+#### Troubleshooting the Play Store
+- **"Device is not Play Protect certified":** If you see this, you must register your Android ID with Google.
+  1. Get your ID: `sudo waydroid shell` then run `sqlite3 /data/data/com.google.android.gsf/databases/gservices.db "SELECT value FROM main WHERE name='android_id';"`
+  2. Register it at [google.com/android/uncertified](https://www.google.com/android/uncertified/).
+  3. Wait 10-20 minutes and restart Waydroid.
 
-#### Option B: Add Google Services (MindTheGapps)
-Use a script to install Google Services on your existing Vanilla image:
+#### Connectivity & Setup
+- **Wi-Fi Searching:** Waydroid uses your Linux host's internet. On the "Searching for Wi-Fi" screen, select **"Set up offline"** or **"Skip"**. If internet doesn't work, run:
+  ```bash
+  sudo ufw allow in on waydroid0
+  sudo ufw route allow in on waydroid0 out on $(ip route | grep default | awk '{print $5}')
+  sudo systemctl restart waydroid-container
+  ```
+
+#### Data Transfer
+- **Cloud Sync:** Log in with the same Google account; most educational apps will sync progress automatically.
+- **Manual File Transfer:** You can drop files directly into the Waydroid "SD Card" folder on Linux: `~/.local/share/waydroid/data/media/0/`
+
+## ARM App Support (libhoudini)
+
+Most Android apps (like *Khan Academy Kids*) are built for ARM processors. To run them on the Intel N200, you need a translation layer.
+
+### Installing libhoudini
+We use the community `waydroid_script` to install the translation layer:
+
 ```bash
-# 1. Install dependencies
-sudo apt install python3-lxml -y
-# 2. Clone the helper script
+sudo apt install python3-venv python3-pip lxml -y
 git clone https://github.com/casualsnek/waydroid_script
 cd waydroid_script
-# 3. Install MindTheGapps
-sudo python3 main.py install libhoudini gapps
+python3 -m venv venv
+venv/bin/pip install -r requirements.txt
+sudo venv/bin/python3 main.py install libhoudini
+sudo systemctl restart waydroid-container
 ```
-*(Note: `libhoudini` provides ARM translation for running ARM-only Android apps on your Intel N200 chip).*
