@@ -69,7 +69,7 @@ Waydroid allows you to run Android apps on Linux with near-native performance.
 
 ### Installation
 
-The Waydroid repository for `resolute` is now set up and the package is installed:
+The Waydroid repository for `resolute` is set up and the package is installed:
 
 ```bash
 # Set up repository (supports 'resolute' natively now!)
@@ -77,12 +77,13 @@ curl https://repo.waydro.id | sudo bash -s resolute
 sudo apt install waydroid -y
 ```
 
-### Initialization
+### Initialization (GAPPS Version)
 
-I have already initialized Waydroid with the system and vendor images:
+I have initialized Waydroid with the **GAPPS** image, which includes the **Google Play Store** and Google Mobile Services (GMS):
 
 ```bash
-sudo waydroid init
+# Force initialize with GAPPS image
+sudo waydroid init -f -s GAPPS
 ```
 
 ### Starting Waydroid
