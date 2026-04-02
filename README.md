@@ -101,6 +101,28 @@ And then in another terminal or via the application launcher:
 waydroid show-full-ui
 ```
 
-### Testing Waydroid
+# Installing Apps in Waydroid
 
-Waydroid is now ready for you to test. You can find it in your application menu or launch it from the terminal.
+Now that Waydroid is running, you can install Android apps (`.apk` files) using these methods.
+
+### 1. Command Line Installation
+If you have an APK file on your Ubuntu system:
+
+```bash
+waydroid app install path/to/app.apk
+```
+
+### 2. Installing an App Store (Recommended)
+For browsing apps directly inside Waydroid, install F-Droid:
+
+```bash
+wget https://f-droid.org/F-Droid.apk
+waydroid app install F-Droid.apk
+```
+
+### 3. Google Play Store (GAPPS)
+If you need Google Play Services, you must re-initialize Waydroid with the GAPPS variant (Note: this wipes existing Waydroid data):
+
+```bash
+sudo waydroid init -f -s GAPPS
+```
