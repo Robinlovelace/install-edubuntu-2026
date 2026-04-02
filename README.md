@@ -143,7 +143,30 @@ The system is now initialized with the **GAPPS** image, which includes the **Goo
 - **Cloud Sync:** Log in with the same Google account; most educational apps will sync progress automatically.
 - **Manual File Transfer:** You can drop files directly into the Waydroid "SD Card" folder on Linux: `~/.local/share/waydroid/data/media/0/`
 
+### 4. Aurora Store (Plan C & Failsafe)
+
+If the Play Store hides apps (like *Khan Academy Kids*) due to architecture filtering, use the **Aurora Store**.
+
+#### Installation
+```bash
+wget -O AuroraStore.apk https://f-droid.org/repo/com.aurora.store_45.apk
+waydroid app install AuroraStore.apk
+```
+
+#### Initial Setup
+1. Open **Aurora Store** and select **Session Installer**.
+2. Log in using the **Anonymous** option.
+3. **CRITICAL STEP (Spoofing):**
+   - Go to **Settings** > **Networking** > **Spoof**.
+   - Select a popular ARM tablet (e.g., **Samsung Galaxy Tab S8**).
+   - This tricks the store into showing ARM-only and tablet-optimized apps.
+
+#### How Apps Appear
+- **In Waydroid:** Apps appear in the standard Android app drawer.
+- **In Ubuntu:** Installed Android apps automatically appear in your **Ubuntu Application Menu** (Super/Windows key). You can pin them to your dock just like native Linux apps.
+
 ## ARM App Support (libhoudini)
+...
 
 Most Android apps (like *Khan Academy Kids*) are built for ARM processors. To run them on the Intel N200, you need a translation layer.
 
