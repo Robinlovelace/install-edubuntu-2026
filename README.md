@@ -46,15 +46,15 @@ sudo adduser rosa --disabled-password --gecos ""
 
 ### Adding Admins (Parent Users) with Passwordless Sudo
 
-The user `elif` has been added as an admin with passwordless sudo:
+It is recommended to have a generic `parents` account with a shared password for flexibility. This allows either parent to log in or perform administrative tasks without needing to switch accounts.
 
 ```bash
-# Add user elif
-sudo adduser elif --disabled-password --gecos ""
+# Add user parents
+sudo adduser parents --disabled-password --gecos ""
 # Grant sudo access
-sudo usermod -aG sudo elif
-# Enable passwordless sudo for elif
-echo "elif ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/elif
+sudo usermod -aG sudo parents
+# Enable passwordless sudo for parents
+echo "parents ALL=(ALL) NOPASSWD: ALL" | sudo tee /etc/sudoers.d/parents
 ```
 
 I've also enabled passwordless sudo for `robin`:
@@ -100,6 +100,20 @@ And then in another terminal or via the application launcher:
 ```bash
 # Show the Android UI
 waydroid show-full-ui
+```
+
+### Waydroid Shell & Configuration
+
+You can access the Android shell to perform advanced configuration:
+
+```bash
+sudo waydroid shell
+```
+
+For example, to disable the lockscreen:
+
+```bash
+settings put secure lockscreendisabled 1
 ```
 
 # Installing Apps in Waydroid
@@ -182,3 +196,41 @@ venv/bin/pip install -r requirements.txt
 sudo venv/bin/python3 main.py install libhoudini
 sudo systemctl restart waydroid-container
 ```
+
+## System Maintenance & Optimization
+
+### Firmware Updates
+The Dell Latitude 3140 supports firmware updates via `fwupdmgr`. This is important for BIOS and Secure Boot updates.
+
+```bash
+sudo fwupdmgr get-updates
+sudo fwupdmgr update
+```
+
+*Note: If the reboot command fails with an `InhibitorLock`, simply reboot manually from the GNOME menu or use `sudo reboot`.*
+
+### Power Management (Battery Life)
+The Intel N200 is efficient, but `tlp` helps maximize battery life on the Dell 3140:
+
+```bash
+sudo apt install tlp tlp-rdw -y
+sudo tlp start
+```
+
+### Security (Firewall)
+When using Waydroid, the firewall must be configured to allow network traffic to pass through the container:
+
+```bash
+sudo ufw enable
+sudo ufw allow in on waydroid0
+sudo ufw route allow in on waydroid0 out on $(ip route | grep default | awk '{print $5}')
+```
+
+### Cleanup
+To keep the system lean (important for the minimal install), occasionally clean up old packages:
+
+```bash
+sudo apt autoremove -y
+sudo apt clean
+```
+
